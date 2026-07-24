@@ -1,0 +1,14 @@
+{
+  "database_name": "bars_1d.db",
+  "row_count": 17617282,
+  "symbol_count": 8010,
+  "start_date": 20100104,
+  "end_date": 20260724,
+  "duplicate_key_count": 0,
+  "invalid_price_count": 5352,
+  "negative_volume_count": 0,
+  "null_open_count": 0,
+  "null_close_count": 0,
+  "database_size_bytes": 2763464704,
+  "sha256": "a20830b80d66572910aa5dd3ec5014b17369c0ab07ec9e1c9c3e399091fe80c4"
+}

@@ -1,0 +1,37 @@
+{
+  "状态": "方法复现",
+  "数据指纹": "31cf67becd70b13b8a653260128c55868c8919083e14c667aa8e05e7ab5cdb90",
+  "配置": {
+    "selection_start": 20220101,
+    "selection_end": 20221231,
+    "history_start": 20220101,
+    "evaluation_start": 20230101,
+    "evaluation_end": 20251231,
+    "universe_size": 200,
+    "minimum_selection_observations": 120,
+    "minimum_cross_section": 50,
+    "quantile": 0.2
+  },
+  "股票数量": 200,
+  "可执行因子数量": 43,
+  "数据审计": {
+    "database_name": "bars_1d.db",
+    "row_count": 17617282,
+    "symbol_count": 8010,
+    "start_date": 20100104,
+    "end_date": 20260724,
+    "duplicate_key_count": 0,
+    "invalid_price_count": 5352,
+    "negative_volume_count": 0,
+    "null_open_count": 0,
+    "null_close_count": 0,
+    "database_size_bytes": 2763464704,
+    "sha256": "a20830b80d66572910aa5dd3ec5014b17369c0ab07ec9e1c9c3e399091fe80c4"
+  },
+  "重要限制": [
+    "股票池是评价期前成交额选出的固定流动性样本，不是论文原始股票池。",
+    "未使用历史行业分类和历史指数成分快照，不做行业中性化。",
+    "研究期方向来自同一评价样本，只供研究展示，不应直接视作样本外交易结论。",
+    "未计入佣金、滑点、涨跌停、停牌后复牌成交约束和容量冲击。"
+  ]
+}

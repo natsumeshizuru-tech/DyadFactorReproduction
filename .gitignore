@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+
+# 本地数据与私密配置不进入 Git
+data/
+config/local.toml
+*.db
+*.sqlite
+*.sqlite3
+
+# QMT 本地账户配置与运行日志
+qmt/**/local_config.py
+qmt/**/logs/
