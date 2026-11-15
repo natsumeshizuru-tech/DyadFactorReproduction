@@ -1,6 +1,6 @@
 # DyadFactorReproduction
 
-这是一个独立于 DyadResearch 主工程的**中文因子复现项目**。项目读取 DyadResearch
+这是一个独立于 [DyadResearch](https://github.com/NatsumeShizuru/DyadResearch) 主工程的**中文因子复现项目**。项目读取 DyadResearch
 本地只读 SQLite 日线库，复现了一部分当前数据字段能够支持的 WorldQuant 101 与国泰君安
 短周期价量因子，再输出：
 
@@ -23,16 +23,21 @@
 - 已直接编码并执行 43 个因子：国泰君安短周期价量公式 28 个、WorldQuant 公式 15 个。
 - 固定股票池 200 只，评价期为 2023-01-01 至 2025-12-31。
 - 43 个因子均产生有效评价结果；结果只能视为本地样本内研究证据。
-- 动态研究入口：`notebooks/01_本地数据因子复现.ipynb`。
-- 静态阅读入口：`reports/因子复现技术报告.html`。
-- 完整验证结论：`docs/验证报告.md`。
+- 动态研究入口：[01_本地数据因子复现.ipynb](notebooks/01_%E6%9C%AC%E5%9C%B0%E6%95%B0%E6%8D%AE%E5%9B%A0%E5%AD%90%E5%A4%8D%E7%8E%B0.ipynb)。
+- 静态阅读入口：[因子复现技术报告.html](reports/%E5%9B%A0%E5%AD%90%E5%A4%8D%E7%8E%B0%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A.html)。
+- 完整验证结论：[验证报告.md](docs/%E9%AA%8C%E8%AF%81%E6%8A%A5%E5%91%8A.md)。
 
 ## 快速开始
 
+将下面的路径替换为你本机的 DyadResearch 日线库 `bars_1d.db`。只查看已有结果时，可以直接打开上面的 Notebook 或静态报告。
+
 ```powershell
+git clone https://github.com/NatsumeShizuru/Quantitative_Factor_Reproduction.git
+cd Quantitative_Factor_Reproduction
 python -m pip install -e ".[report,dev]"
-dyad-factor-run audit --database F:/DyadTetrade/DyadResearch/data/sqlite/bars_1d.db
-dyad-factor-run run --database F:/DyadTetrade/DyadResearch/data/sqlite/bars_1d.db
+$env:DYADRESEARCH_DAILY_DB = 'C:/path/to/bars_1d.db'
+dyad-factor-run audit --database "$env:DYADRESEARCH_DAILY_DB"
+dyad-factor-run run --database "$env:DYADRESEARCH_DAILY_DB"
 python scripts/build_notebook.py
 python -m jupyter nbconvert --execute --to notebook --inplace notebooks/01_本地数据因子复现.ipynb
 python -m jupyter nbconvert --to html notebooks/01_本地数据因子复现.ipynb --output-dir reports
